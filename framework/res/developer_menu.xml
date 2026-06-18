@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu>
+	<li1 title="Developer" link="#">
+		<ul2>
+			<li2 link="#" title="User &amp; Security" >
+				<ul3>
+					<li3 link='vt_class' title="Classes" />
+					<li3 link='vt_method' title="Methods" />
+					<li3 link='session' title="Sessions" />
+					<li3 link='vt_sharing_rule' title='Sharing Rules' />
+				</ul3>
+			</li2>
+			
+			<li2 link="#" title="Diagnostics" >
+				<ul3>
+					<li3 link="analytics" title="PHPINFO" />
+					<li3 link="analytics/system_check" title="System Check" />
+					<li3 link="analytics/clear_apc" title="Clear APC Cache" />
+					<li3 link="analytics/clear_cache" title="Clear File Cache" />
+					<li3 link="cronlog" />
+					<li3 link='log_viewer/general' title='General Logs' />
+					<li3 link='log_viewer/database' title='Database Logs' />
+				</ul3>
+			</li2>
+			
+			<li2 link="#" title='Internationalisation' >
+				<ul3>
+					<li3 link="analytics/generate_language_list" title="Generate Language List" />
+					<li3 link='vt_language_list' title='Languages' />
+					<li3 link='vt_translation' title='Translation Table' />
+					<li3 link='vt_label' title='Labels' />
+				</ul3>
+			</li2>
+			
+			<li2 link='api_key' title='Api Keys' />		
+		</ul2>
+	</li1>
+	
+	
+
+</menu>

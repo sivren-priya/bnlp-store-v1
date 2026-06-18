@@ -1,0 +1,39 @@
+DP Credit Api implementations Details
+============================================
+
+Password for the mlas.pfx original file is
+P@ssword
+
+It can be converted to pem format using the openssl command
+
+CONVERT A PFX FILE TO PEM FILE THAT CAN BE USED BY CURL
+
+openssl conversion of pfx to pem
+reference : https://www.sslshopper.com/ssl-converter.html
+
+$ openssl  pkcs12 -in mlas.pfx -out mlas.pem
+Enter Import Password:
+MAC verified OK
+Enter PEM pass phrase:
+Verifying - Enter PEM pass phrase:
+$ 
+
+=============================================
+
+Curl commands
+
+CURL COMMANDS TO FETCH
+
+curl --cert mpas.pem https://www.questnet.sg/mlws/mlws.asmx?WSDL
+Enter PEM pass phrase:
+
+OR 
+
+curl --cert mpas.pem:abcd https://www.questnet.sg/mlws/mlws.asmx?WSDL
+
+curl --cert mpas.pem https://203.117.203.139/mlws/mlws.asmx
+
+
+REFERENCE
+curl options here :
+http://curl.haxx.se/docs/manpage.html

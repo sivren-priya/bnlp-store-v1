@@ -1,0 +1,23 @@
+<Files "*.pdf">  
+ Require all denied
+</Files>
+
+<Files "*.xls">  
+ Require all denied
+</Files>
+
+<Files "*.png">  
+ Require all denied
+</Files>
+
+<Files "*.xlsx">  
+ Require all denied
+</Files>
+
+<Files "*.txt">  
+ Require all denied
+</Files>
+
+<Files "*.csv">  
+ Require all denied
+</Files>

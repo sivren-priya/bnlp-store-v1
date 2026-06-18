@@ -1,0 +1,47 @@
+<?php
+$title = 'Giro File - Preview Data';
+
+$theads = <<<EOT
+	<tr>
+		<th>account_number</th>
+		<th>name</th>
+		<th>dda_date</th>
+		<th>dda_number</th>
+		<th>approval_time</th>
+		<th>approval_count</th>
+	</tr>
+EOT;
+
+$trows = '';
+foreach($giro_data as $k => $d) {
+	$trclass = ($k % 2 == 1)? ' class="grey"': '';
+	$trows .= <<<EOT
+		<tr$trclass>
+			<td>{$d['account_number']}<input type="hidden" name="giros[$k][account_number]" value="{$d['account_number']}"></td>
+			<td>{$d['name']}<input type="hidden" name="giros[$k][name]" value="{$d['name']}"></td>
+			<td>{$d['dda_date']}<input type="hidden" name="giros[$k][dda_date]" value="{$d['dda_date']}"></td>
+			<td>{$d['dda_number']}<input type="hidden" name="giros[$k][dda_number]" value="{$d['dda_number']}"></td>
+			<td>{$d['approval_time']}<input type="hidden" name="giros[$k][approval_time]" value="{$d['approval_time']}"></td>
+			<td>{$d['approval_count']}<input type="hidden" name="giros[$k][approval_count]" value="{$d['approval_count']}"></td>
+		</tr>
+EOT;
+}
+$content = <<<EOT
+	<form method="post">
+	<table class="report">
+		<thead>
+			$theads
+		</thead>
+		<tbody>
+			$trows
+		</tbody>
+	<table><br>
+	<input type="submit" name="submit_save_back" value="Save" class="save">
+	<div style="clear:both;"></div>
+	</form>
+EOT;
+
+$data = array('title' => $title , 'content' => $content);
+
+$this->load->view('basict' , $data);
+?>

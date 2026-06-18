@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="mlcb.sg" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="mlcb.sg" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="mlcb.sg">
+      <s:element name="GetMLCBRpt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLInf" type="tns:MoneyLenderReq" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReqInf" type="tns:RequestInformationReq" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MoneyLenderReq">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MLId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UsrId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApiKey" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApiSec" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RequestInformationReq">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProCod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDNam" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDTyp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SPR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonTyp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonPur" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LonReqAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="IncMon" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="IncPas6Mon" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProOwn" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMLCBRptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMLCBRes" nillable="true" type="tns:GetMLCBResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetMLCBResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Ord" type="tns:OrderInformationResponse" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqInf" type="tns:RequestInformationResponse" />
+          <s:element minOccurs="0" maxOccurs="1" name="Res" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OrderInformationResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="OrdId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrdCod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrdDes" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrdStt" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PtsBal" nillable="true" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreSrc" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLNam" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UsrId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Err" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RequestInformationResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ReqDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDNam" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDTyp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NAT" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SPR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonTyp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonPur" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LonReqAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="IncMon" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="IncPas6Mon" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProOwn" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SubLonApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLInf" type="tns:MoneyLenderReq" />
+            <s:element minOccurs="0" maxOccurs="1" name="LonInf" type="tns:LoanInformationReq" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppInfs" type="tns:ArrayOfAppInf" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LoanInformationReq">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAgrNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppStt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonTyp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonPur" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonRsnRej" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LonReqAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="LonPriAmt" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonStrDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonEndDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonPayPer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RatNomInt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="RatLatInt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FeeUpf" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FeeLat" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FeeAdm" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FeeOth" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsNum" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="InsSchs" type="tns:ArrayOfInsSch" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLBrn" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLAdd" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInsSch">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InsSch" nillable="true" type="tns:InsSch" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InsSch">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="InsNo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsPriAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsIntAmt" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="InsDueDat" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfAppInf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AppInf" nillable="true" type="tns:AppInf" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AppInf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDNam" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDTyp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SPR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Obl" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Gen" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EthGrp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BthDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CurEmp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Spc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pos" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IncMon" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="IncPas6Mon" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProOwn" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddBlk" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddStr" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddUnt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddBld" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddPos" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddFul" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddCty" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SubLonAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubLonAppRes" nillable="true" type="tns:SubmitLoanApplicationResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SubmitLoanApplicationResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Stt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DPRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Err" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SubLonPay">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLInf" type="tns:MoneyLenderReq" />
+            <s:element minOccurs="0" maxOccurs="1" name="LonPayInf" type="tns:LonPayInf" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LonPayInf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayRefNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayDat" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PayAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PayIntAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PayUpfFee" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PayLatFee" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PayAdmFee" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PayOthFee" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayStt" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SubLonPayResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubLonPayRes" nillable="true" type="tns:SubmitLoanPaymentResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SubmitLoanPaymentResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Stt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LonAppNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayRefNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DPRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Err" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetSubSum">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLInf" type="tns:MoneyLenderReq" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReqInf" type="tns:RequestInformationReq_GetSubmissionSummary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RequestInformationReq_GetSubmissionSummary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="StrDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EndDat" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetSubSumResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetSubSumRes" nillable="true" type="tns:GetSubmissionSummaryResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetSubmissionSummaryResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Ord" type="tns:OrderInformationResponse" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqInf" type="tns:RequestInformationResponse_GetSubmissionSummary" />
+          <s:element minOccurs="0" maxOccurs="1" name="MLSum" type="tns:MLSubmissionResponse" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RequestInformationResponse_GetSubmissionSummary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="StrDat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EndDat" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MLSubmissionResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TolNumLon" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TolSecAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="TolUnSecAmt" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="TolNumPay" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TolPayAmt" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetMLCBRptSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMLCBRpt" />
+  </wsdl:message>
+  <wsdl:message name="GetMLCBRptSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMLCBRptResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubLonAppSoapIn">
+    <wsdl:part name="parameters" element="tns:SubLonApp" />
+  </wsdl:message>
+  <wsdl:message name="SubLonAppSoapOut">
+    <wsdl:part name="parameters" element="tns:SubLonAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubLonPaySoapIn">
+    <wsdl:part name="parameters" element="tns:SubLonPay" />
+  </wsdl:message>
+  <wsdl:message name="SubLonPaySoapOut">
+    <wsdl:part name="parameters" element="tns:SubLonPayResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSubSumSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSubSum" />
+  </wsdl:message>
+  <wsdl:message name="GetSubSumSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSubSumResponse" />
+  </wsdl:message>
+  <wsdl:portType name="MLCBServiceSoap">
+    <wsdl:operation name="GetMLCBReport">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Call this web method to retrieve MLCB Report before submit loan application.</wsdl:documentation>
+      <wsdl:input name="GetMLCBRpt" message="tns:GetMLCBRptSoapIn" />
+      <wsdl:output name="GetMLCBRpt" message="tns:GetMLCBRptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanApplication">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Call this web method to submit loan application; this has to be called after the GetMLCBReport web method. System will only update the loan application, provided all the required mandatory fields are submit on the same day. </wsdl:documentation>
+      <wsdl:input name="SubLonApp" message="tns:SubLonAppSoapIn" />
+      <wsdl:output name="SubLonApp" message="tns:SubLonAppSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanPayment">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Call this web method to submit payment information.</wsdl:documentation>
+      <wsdl:input name="SubLonPay" message="tns:SubLonPaySoapIn" />
+      <wsdl:output name="SubLonPay" message="tns:SubLonPaySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubmissionSummary">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Call this web method to retrieve loan submission summary.</wsdl:documentation>
+      <wsdl:input name="GetSubSum" message="tns:GetSubSumSoapIn" />
+      <wsdl:output name="GetSubSum" message="tns:GetSubSumSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MLCBServiceSoap" type="tns:MLCBServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetMLCBReport">
+      <soap:operation soapAction="mlcb.sg/GetMLCBRpt" style="document" />
+      <wsdl:input name="GetMLCBRpt">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetMLCBRpt">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanApplication">
+      <soap:operation soapAction="mlcb.sg/SubLonApp" style="document" />
+      <wsdl:input name="SubLonApp">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SubLonApp">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanPayment">
+      <soap:operation soapAction="mlcb.sg/SubLonPay" style="document" />
+      <wsdl:input name="SubLonPay">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SubLonPay">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubmissionSummary">
+      <soap:operation soapAction="mlcb.sg/GetSubSum" style="document" />
+      <wsdl:input name="GetSubSum">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubSum">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MLCBServiceSoap12" type="tns:MLCBServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetMLCBReport">
+      <soap12:operation soapAction="mlcb.sg/GetMLCBRpt" style="document" />
+      <wsdl:input name="GetMLCBRpt">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetMLCBRpt">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanApplication">
+      <soap12:operation soapAction="mlcb.sg/SubLonApp" style="document" />
+      <wsdl:input name="SubLonApp">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SubLonApp">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanPayment">
+      <soap12:operation soapAction="mlcb.sg/SubLonPay" style="document" />
+      <wsdl:input name="SubLonPay">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SubLonPay">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubmissionSummary">
+      <soap12:operation soapAction="mlcb.sg/GetSubSum" style="document" />
+      <wsdl:input name="GetSubSum">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubSum">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MLCBService">
+    <wsdl:port name="MLCBServiceSoap" binding="tns:MLCBServiceSoap">
+      <soap:address location="https://203.117.203.142/MLCBWS/MLCBWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MLCBServiceSoap12" binding="tns:MLCBServiceSoap12">
+      <soap12:address location="https://203.117.203.142/MLCBWS/MLCBWS.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,32 @@
+/*--------------------
+Watermark positioning container 
+--------------------*/
+.updnWatermark
+{
+	position: absolute;	/* positioning container */
+	/*width: 0;*/
+	/*height: 1.25em;	/* must specify height for consistent vertical alignment */
+	vertical-align: middle;
+	/*border:1px solid #00d;*/
+}
+/* IE7/6 hasLayout hack */
+.updnWatermark
+{
+	*zoom: 1;
+}
+/* watermark label styling */
+.updnWatermark label
+{
+	/*position: absolute;*/
+	/*left: 3px;
+	top: 2px;*/
+	white-space: nowrap;
+	color: #999;
+	padding-left: 4px;
+	/*height: 1.25em;	/* must specify height for consistent vertical alignment */
+	vertical-align: middle;
+	font-size:12px;
+	font-style:italic;
+	
+	display:block;
+}

@@ -1,0 +1,4 @@
+MLCB: Changed MLCB form in tab format.
+MLCB: Made address filed conditional and will visible only for outside Singapore.
+Support System: You can contact for Query/Suggestion/bugs by Support menu.
+Archive Audit Log: You can now archive audit log data to improve system performance. 

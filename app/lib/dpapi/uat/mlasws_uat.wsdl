@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s3="Common" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.QuestNet.sg/WebServices" xmlns:s1="BrowseIndName" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:s2="GetMLIndReportResult" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://www.QuestNet.sg/WebServices" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.QuestNet.sg/WebServices">
+      <s:import namespace="BrowseIndName" />
+      <s:import namespace="GetMLIndReportResult" />
+      <s:element name="BrowseIndividualName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MUserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IDType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BrowseIndividualNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BrowseIndividualNameResult" nillable="true" type="s1:BrowseIndividualNameResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMLIndReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MUserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IDType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Nationality" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CreditLimit" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CreditType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchPurpose" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UnitNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ContactNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LoanAmt" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OthRmk" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProceedSearch" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FileRef" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMLIndReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMLIndReportResult" nillable="true" type="s2:GetMLIndReportResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitLoanData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLicenseNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DteOfLoan" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IDType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LoanStatusDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BanByFamily" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="LoanAmt" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remarks" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitLoanDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubmitLoanDataResult" nillable="true" type="tns:SubmitLoanDataResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SubmitLoanDataResult">
+        <s:attribute name="Success" type="s:string" />
+        <s:attribute name="DPREF" type="s:int" use="required" />
+        <s:attribute name="ErrorMessage" type="s:string" />
+      </s:complexType>
+      <s:element name="SubmitBanData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLicenseNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DteOfBan" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Approved" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ComplainerName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IDType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OthReason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Paid" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="PaidAmt" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitBanDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubmitBanDataResult" nillable="true" type="tns:SubmitBanDataResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SubmitBanDataResult">
+        <s:attribute name="Success" type="s:string" />
+        <s:attribute name="DPREF" type="s:int" use="required" />
+        <s:attribute name="ErrorMessage" type="s:string" />
+      </s:complexType>
+      <s:element name="SubmitEnquiryData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MLicenseNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="InputDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CreditorEnquirer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IDType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CreditLimit" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="CreditType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchPurpose" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEnquiryDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubmitEnquiryDataResult" nillable="true" type="tns:SubmitEnquiryDataResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SubmitEnquiryDataResult">
+        <s:attribute name="MLicenseNo" type="s:string" />
+        <s:attribute name="Success" type="s:string" />
+        <s:attribute name="InputDate" type="s:string" />
+        <s:attribute name="ErrorMessage" type="s:string" />
+      </s:complexType>
+      <s:element name="BrowseIndividualNameResult" nillable="true" type="s1:BrowseIndividualNameResult" />
+      <s:element name="GetMLIndReportResult" nillable="true" type="s2:GetMLIndReportResult" />
+      <s:element name="SubmitLoanDataResult" nillable="true" type="tns:SubmitLoanDataResult" />
+      <s:element name="SubmitBanDataResult" nillable="true" type="tns:SubmitBanDataResult" />
+      <s:element name="SubmitEnquiryDataResult" nillable="true" type="tns:SubmitEnquiryDataResult" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="BrowseIndName">
+      <s:complexType name="BrowseIndividualNameResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="PageNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="PageTotal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="unbounded" form="unqualified" name="Individual" type="s1:BrowseIndNameResultInd" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="BrowseIndNameResultInd">
+        <s:attribute form="unqualified" name="SNo" type="s:string" />
+        <s:attribute form="unqualified" name="Name" type="s:string" />
+        <s:attribute form="unqualified" name="ID" type="s:string" />
+      </s:complexType>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="GetMLIndReportResult">
+      <s:import namespace="Common" />
+      <s:complexType name="GetMLIndReportResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="Header" type="s3:Header" />
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="Report" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="Common">
+      <s:complexType name="Header">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="OrdItm" type="s3:HeaderOrdItm" />
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="ReqCr" type="s3:HeaderReqCr" />
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="Errors" type="s3:HeaderErrors" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="HeaderOrdItm">
+        <s:attribute form="unqualified" name="No" type="s:string" />
+        <s:attribute form="unqualified" name="PrdCode" type="s:string" />
+        <s:attribute form="unqualified" name="PrdDesc" type="s:string" />
+        <s:attribute form="unqualified" name="Status" type="s:string" />
+        <s:attribute form="unqualified" name="ExceedSearch" type="s:string" />
+      </s:complexType>
+      <s:complexType name="HeaderReqCr">
+        <s:attribute form="unqualified" name="Dt" type="s:string" />
+        <s:attribute form="unqualified" name="Name" type="s:string" />
+        <s:attribute form="unqualified" name="Id" type="s:string" />
+        <s:attribute form="unqualified" name="IDType" type="s:string" />
+        <s:attribute form="unqualified" name="Nationality" type="s:string" />
+        <s:attribute form="unqualified" name="CreditLimit" type="s:decimal" use="required" />
+        <s:attribute form="unqualified" name="CreditType" type="s:string" />
+        <s:attribute form="unqualified" name="SearchPurpose" type="s:string" />
+        <s:attribute form="unqualified" name="PostalCode" type="s:int" use="required" />
+        <s:attribute form="unqualified" name="UnitNo" type="s:string" />
+        <s:attribute form="unqualified" name="ContactNo" type="s:string" />
+        <s:attribute form="unqualified" name="LoanAmt" type="s:decimal" use="required" />
+        <s:attribute form="unqualified" name="OthRmk" type="s:string" />
+        <s:attribute form="unqualified" name="FileRef" type="s:string" />
+        <s:attribute form="unqualified" name="ProceedSearch" type="s:string" />
+      </s:complexType>
+      <s:complexType name="HeaderErrors">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" form="unqualified" name="Error" type="s3:HeaderErrorsError" />
+          <s:element minOccurs="0" maxOccurs="1" form="unqualified" name="Status" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="HeaderErrorsError">
+        <s:attribute form="unqualified" name="Desc" type="s:string" />
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="BrowseIndividualNameSoapIn">
+    <wsdl:part name="parameters" element="tns:BrowseIndividualName" />
+  </wsdl:message>
+  <wsdl:message name="BrowseIndividualNameSoapOut">
+    <wsdl:part name="parameters" element="tns:BrowseIndividualNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMLIndReportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMLIndReport" />
+  </wsdl:message>
+  <wsdl:message name="GetMLIndReportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMLIndReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitLoanDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitLoanData" />
+  </wsdl:message>
+  <wsdl:message name="SubmitLoanDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitLoanDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBanDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitBanData" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBanDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitBanDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEnquiryDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEnquiryData" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEnquiryDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEnquiryDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="BrowseIndividualNameHttpGetIn">
+    <wsdl:part name="MCode" type="s:string" />
+    <wsdl:part name="MUserID" type="s:string" />
+    <wsdl:part name="ID" type="s:string" />
+    <wsdl:part name="Name" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="BrowseIndividualNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:BrowseIndividualNameResult" />
+  </wsdl:message>
+  <wsdl:message name="GetMLIndReportHttpGetIn">
+    <wsdl:part name="MCode" type="s:string" />
+    <wsdl:part name="MUserID" type="s:string" />
+    <wsdl:part name="ID" type="s:string" />
+    <wsdl:part name="Name" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="Nationality" type="s:string" />
+    <wsdl:part name="CreditLimit" type="s:string" />
+    <wsdl:part name="CreditType" type="s:string" />
+    <wsdl:part name="SearchPurpose" type="s:string" />
+    <wsdl:part name="ProductCode" type="s:string" />
+    <wsdl:part name="PostalCode" type="s:string" />
+    <wsdl:part name="UnitNo" type="s:string" />
+    <wsdl:part name="ContactNo" type="s:string" />
+    <wsdl:part name="LoanAmt" type="s:string" />
+    <wsdl:part name="OthRmk" type="s:string" />
+    <wsdl:part name="ProceedSearch" type="s:string" />
+    <wsdl:part name="FileRef" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMLIndReportHttpGetOut">
+    <wsdl:part name="Body" element="tns:GetMLIndReportResult" />
+  </wsdl:message>
+  <wsdl:message name="SubmitLoanDataHttpGetIn">
+    <wsdl:part name="MLicenseNo" type="s:string" />
+    <wsdl:part name="DteOfLoan" type="s:string" />
+    <wsdl:part name="CustomerName" type="s:string" />
+    <wsdl:part name="CustomerID" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="LoanStatusDesc" type="s:string" />
+    <wsdl:part name="BanByFamily" type="s:string" />
+    <wsdl:part name="LoanAmt" type="s:string" />
+    <wsdl:part name="Status" type="s:string" />
+    <wsdl:part name="Remarks" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitLoanDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:SubmitLoanDataResult" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBanDataHttpGetIn">
+    <wsdl:part name="MLicenseNo" type="s:string" />
+    <wsdl:part name="DteOfBan" type="s:string" />
+    <wsdl:part name="Approved" type="s:string" />
+    <wsdl:part name="ComplainerName" type="s:string" />
+    <wsdl:part name="CustomerName" type="s:string" />
+    <wsdl:part name="CustomerID" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="Reason" type="s:string" />
+    <wsdl:part name="OthReason" type="s:string" />
+    <wsdl:part name="Paid" type="s:string" />
+    <wsdl:part name="PaidAmt" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBanDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:SubmitBanDataResult" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEnquiryDataHttpGetIn">
+    <wsdl:part name="MLicenseNo" type="s:string" />
+    <wsdl:part name="InputDate" type="s:string" />
+    <wsdl:part name="CreditorEnquirer" type="s:string" />
+    <wsdl:part name="CustomerName" type="s:string" />
+    <wsdl:part name="CustomerID" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="CreditLimit" type="s:string" />
+    <wsdl:part name="CreditType" type="s:string" />
+    <wsdl:part name="SearchPurpose" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEnquiryDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:SubmitEnquiryDataResult" />
+  </wsdl:message>
+  <wsdl:message name="BrowseIndividualNameHttpPostIn">
+    <wsdl:part name="MCode" type="s:string" />
+    <wsdl:part name="MUserID" type="s:string" />
+    <wsdl:part name="ID" type="s:string" />
+    <wsdl:part name="Name" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="BrowseIndividualNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:BrowseIndividualNameResult" />
+  </wsdl:message>
+  <wsdl:message name="GetMLIndReportHttpPostIn">
+    <wsdl:part name="MCode" type="s:string" />
+    <wsdl:part name="MUserID" type="s:string" />
+    <wsdl:part name="ID" type="s:string" />
+    <wsdl:part name="Name" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="Nationality" type="s:string" />
+    <wsdl:part name="CreditLimit" type="s:string" />
+    <wsdl:part name="CreditType" type="s:string" />
+    <wsdl:part name="SearchPurpose" type="s:string" />
+    <wsdl:part name="ProductCode" type="s:string" />
+    <wsdl:part name="PostalCode" type="s:string" />
+    <wsdl:part name="UnitNo" type="s:string" />
+    <wsdl:part name="ContactNo" type="s:string" />
+    <wsdl:part name="LoanAmt" type="s:string" />
+    <wsdl:part name="OthRmk" type="s:string" />
+    <wsdl:part name="ProceedSearch" type="s:string" />
+    <wsdl:part name="FileRef" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMLIndReportHttpPostOut">
+    <wsdl:part name="Body" element="tns:GetMLIndReportResult" />
+  </wsdl:message>
+  <wsdl:message name="SubmitLoanDataHttpPostIn">
+    <wsdl:part name="MLicenseNo" type="s:string" />
+    <wsdl:part name="DteOfLoan" type="s:string" />
+    <wsdl:part name="CustomerName" type="s:string" />
+    <wsdl:part name="CustomerID" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="LoanStatusDesc" type="s:string" />
+    <wsdl:part name="BanByFamily" type="s:string" />
+    <wsdl:part name="LoanAmt" type="s:string" />
+    <wsdl:part name="Status" type="s:string" />
+    <wsdl:part name="Remarks" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitLoanDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:SubmitLoanDataResult" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBanDataHttpPostIn">
+    <wsdl:part name="MLicenseNo" type="s:string" />
+    <wsdl:part name="DteOfBan" type="s:string" />
+    <wsdl:part name="Approved" type="s:string" />
+    <wsdl:part name="ComplainerName" type="s:string" />
+    <wsdl:part name="CustomerName" type="s:string" />
+    <wsdl:part name="CustomerID" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="Reason" type="s:string" />
+    <wsdl:part name="OthReason" type="s:string" />
+    <wsdl:part name="Paid" type="s:string" />
+    <wsdl:part name="PaidAmt" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBanDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:SubmitBanDataResult" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEnquiryDataHttpPostIn">
+    <wsdl:part name="MLicenseNo" type="s:string" />
+    <wsdl:part name="InputDate" type="s:string" />
+    <wsdl:part name="CreditorEnquirer" type="s:string" />
+    <wsdl:part name="CustomerName" type="s:string" />
+    <wsdl:part name="CustomerID" type="s:string" />
+    <wsdl:part name="IDType" type="s:string" />
+    <wsdl:part name="CreditLimit" type="s:string" />
+    <wsdl:part name="CreditType" type="s:string" />
+    <wsdl:part name="SearchPurpose" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEnquiryDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:SubmitEnquiryDataResult" />
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="BrowseIndividualName">
+      <wsdl:input message="tns:BrowseIndividualNameSoapIn" />
+      <wsdl:output message="tns:BrowseIndividualNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <wsdl:input message="tns:GetMLIndReportSoapIn" />
+      <wsdl:output message="tns:GetMLIndReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <wsdl:input message="tns:SubmitLoanDataSoapIn" />
+      <wsdl:output message="tns:SubmitLoanDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <wsdl:input message="tns:SubmitBanDataSoapIn" />
+      <wsdl:output message="tns:SubmitBanDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <wsdl:input message="tns:SubmitEnquiryDataSoapIn" />
+      <wsdl:output message="tns:SubmitEnquiryDataSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServiceHttpGet">
+    <wsdl:operation name="BrowseIndividualName">
+      <wsdl:input message="tns:BrowseIndividualNameHttpGetIn" />
+      <wsdl:output message="tns:BrowseIndividualNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <wsdl:input message="tns:GetMLIndReportHttpGetIn" />
+      <wsdl:output message="tns:GetMLIndReportHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <wsdl:input message="tns:SubmitLoanDataHttpGetIn" />
+      <wsdl:output message="tns:SubmitLoanDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <wsdl:input message="tns:SubmitBanDataHttpGetIn" />
+      <wsdl:output message="tns:SubmitBanDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <wsdl:input message="tns:SubmitEnquiryDataHttpGetIn" />
+      <wsdl:output message="tns:SubmitEnquiryDataHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServiceHttpPost">
+    <wsdl:operation name="BrowseIndividualName">
+      <wsdl:input message="tns:BrowseIndividualNameHttpPostIn" />
+      <wsdl:output message="tns:BrowseIndividualNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <wsdl:input message="tns:GetMLIndReportHttpPostIn" />
+      <wsdl:output message="tns:GetMLIndReportHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <wsdl:input message="tns:SubmitLoanDataHttpPostIn" />
+      <wsdl:output message="tns:SubmitLoanDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <wsdl:input message="tns:SubmitBanDataHttpPostIn" />
+      <wsdl:output message="tns:SubmitBanDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <wsdl:input message="tns:SubmitEnquiryDataHttpPostIn" />
+      <wsdl:output message="tns:SubmitEnquiryDataHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BrowseIndividualName">
+      <soap:operation soapAction="http://www.QuestNet.sg/WebServices/BrowseIndividualName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <soap:operation soapAction="http://www.QuestNet.sg/WebServices/GetMLIndReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <soap:operation soapAction="http://www.QuestNet.sg/WebServices/SubmitLoanData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <soap:operation soapAction="http://www.QuestNet.sg/WebServices/SubmitBanData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <soap:operation soapAction="http://www.QuestNet.sg/WebServices/SubmitEnquiryData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceSoap12" type="tns:ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BrowseIndividualName">
+      <soap12:operation soapAction="http://www.QuestNet.sg/WebServices/BrowseIndividualName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <soap12:operation soapAction="http://www.QuestNet.sg/WebServices/GetMLIndReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <soap12:operation soapAction="http://www.QuestNet.sg/WebServices/SubmitLoanData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <soap12:operation soapAction="http://www.QuestNet.sg/WebServices/SubmitBanData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <soap12:operation soapAction="http://www.QuestNet.sg/WebServices/SubmitEnquiryData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceHttpGet" type="tns:ServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="BrowseIndividualName">
+      <http:operation location="/BrowseIndividualName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <http:operation location="/GetMLIndReport" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <http:operation location="/SubmitLoanData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <http:operation location="/SubmitBanData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <http:operation location="/SubmitEnquiryData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceHttpPost" type="tns:ServiceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="BrowseIndividualName">
+      <http:operation location="/BrowseIndividualName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMLIndReport">
+      <http:operation location="/GetMLIndReport" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitLoanData">
+      <http:operation location="/SubmitLoanData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBanData">
+      <http:operation location="/SubmitBanData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEnquiryData">
+      <http:operation location="/SubmitEnquiryData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service">
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="https://203.117.203.139/mlasws/mlasws.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceSoap12" binding="tns:ServiceSoap12">
+      <soap12:address location="https://203.117.203.139/mlasws/mlasws.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceHttpGet" binding="tns:ServiceHttpGet">
+      <http:address location="https://203.117.203.139/mlasws/mlasws.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceHttpPost" binding="tns:ServiceHttpPost">
+      <http:address location="https://203.117.203.139/mlasws/mlasws.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

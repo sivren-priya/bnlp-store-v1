@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<singleXmlCells xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><singleXmlCell id="3" r="A1" connectionId="2"><xmlCellPr id="1" uniqueName="3"><xmlPr mapId="1" xpath="/DataList/GenJournalLineList/PackageCode" xmlDataType="string"/></xmlCellPr></singleXmlCell><singleXmlCell id="4" r="C1" connectionId="2"><xmlCellPr id="1" uniqueName="4"><xmlPr mapId="1" xpath="/DataList/GenJournalLineList/TableID" xmlDataType="string"/></xmlCellPr></singleXmlCell></singleXmlCells>

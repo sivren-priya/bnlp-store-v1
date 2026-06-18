@@ -1,0 +1,142 @@
+/*
+	Form validation plugin css over ride :)
+	Only the colors
+*/
+.formError .formErrorContent 
+{
+	/*background: #5E6D85;
+	background: -webkit-gradient(linear, left top, left bottom, from(#9AA9BF), to(#5E6D85));
+	background: -moz-linear-gradient(top, #9AA9BF , #5E6D85) repeat-x;
+	*/
+	border-radius: 2px;
+	box-shadow: 0 0 3px #000;
+}
+
+.formError .formErrorArrow div 
+{
+	/*background: #5E6D85;*/
+}
+
+/*
+	Jquery ui dialog and datepicker thing :)
+*/
+
+.ui-widget-content 
+{ 
+	/*border: 1px solid #dddddd; 
+	/*background: #eeeeee url(images/ui-bg_highlight-soft_100_eeeeee_1x100.png) 50% top repeat-x; */
+	/*color: #333333; */
+}
+
+.ui-widget-header 
+{ 
+	border:none;/*1px solid rgba(0,0,0,0.5); /*1px solid #a00; */
+	color: #ffffff; 
+	font-weight: bold;
+
+	border-radius: 0;
+
+}
+
+/* Overlays */
+.ui-widget-overlay 
+{ 
+	background: #000; 
+	opacity: .10;
+	filter:Alpha(Opacity=50); 
+}
+
+.ui-dialog .ui-dialog-titlebar-close 
+{ 
+	position: absolute; right: .3em; top: 50%; 
+	width: 19px; 
+	
+	margin: -10px 2px 0 0; 
+	
+	padding: 1px; height: 18px; 
+}
+
+.ui-dialog 
+{ 
+	position: absolute; 
+	/*padding: .2em; */
+	
+	width: 300px; overflow: hidden; 
+	-moz-box-shadow: 0px 0px 9px #666; 
+	-webkit-box-shadow: 0px 0px 9px #666; 
+	box-shadow: 0px 0px 9px #666;
+	
+	background: #ccc;
+	border: 1px solid #891D00;
+	
+	border-radius: 4px;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	
+	/*box-shadow: inset 0 -20px 40px #aaa, inset 0 20px 40px #fff, 0 2px 6px rgba(0,0,0,0.5);
+	-o-box-shadow: inset 0 -20px 40px #aaa, inset 0 20px 40px #fff, 0 2px 6px rgba(0,0,0,0.5);
+	-webkit-box-shadow: inset 0 -20px 40px #aaa, inset 0 20px 40px #fff, 0 2px 6px rgba(0,0,0,0.5);
+	-moz-box-shadow: inset 0 -20px 40px #aaa, inset 0 20px 40px #fff, 0 2px 6px rgba(0,0,0,0.5);*/
+	
+	/*padding: 0px 10px 10px 10px;*/
+	padding:0;
+	
+	width: 500px;
+
+}
+.ui-dialog .ui-dialog-titlebar 
+{ 
+	padding: .5em 1em .3em; 
+	position: relative;  
+	
+	-webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+	-moz-box-sizing: border-box;    /* Firefox, other Gecko */
+	box-sizing: border-box;         /* Opera/IE 8+ */
+	-ms-box-sizing: border-box
+	
+	width:100%;
+	text-align: center;
+  	/*font-family: "Helvetica Neue", sans-serif;*/
+  	color: #fff;
+	/*text-shadow: 0 1px 1px #fff;*/
+	font-size: 14px;
+	/*margin: -0 -20px 10px -10px;*/
+	margin:0;
+	padding: 8px 12px;
+	
+	border-radius: 4px 4px 0 0;
+	
+	/*-webkit-border-radius: 5px 5px 0 0;
+	-moz-border-radius: 5px 5px 0 0;*/
+	
+	background: #D52D00;
+	border-bottom: 2px groove rgba(255,255,255,0.75);
+	
+	/* Shadow part */
+	box-shadow: inset 1px 1px 1px rgba(255,255,255,0.5);
+	/*
+	-o-box-shadow: inset 1 1px 1px rgba(255,255,255,0.5);
+	-webkit-box-shadow: inset 1 1px 1px rgba(255,255,255,0.5);
+	-moz-box-shadow: inset 0 1px 1px rgba(255,255,255,0.5);*/
+}
+
+.ui-dialog .ui-dialog-title
+{
+	font-size:13px;
+}
+
+.ui-dialog .ui-dialog-content 
+{ 
+	position: relative; 
+	border: 0; 
+	background: #eee;
+	overflow: auto; 
+	zoom: 1; 
+	margin:10px;
+}
+
+.ui-datepicker
+{
+	border:1px solid #aaa;
+	box-shadow: 0px 0px 9px #666;
+}

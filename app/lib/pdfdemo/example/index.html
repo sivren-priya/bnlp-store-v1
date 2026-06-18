@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign on pdf</title>
+    <!--[if lt IE 9]><script type="text/javascript" src="excanvas.compiled.js"></script><![endif]-->
+    <script type="text/javascript" src="jquery-1.4.4.min.js"></script>
+    <script type="text/javascript" src="jquery.signature-panel.js"></script>
+    <link rel="stylesheet" type="text/css" href="jquery.signature-panel.css" />
+
+    <script type="text/javascript">
+
+        function signatureOK(signatureData) {
+            // Send the signature to the server and generate an image file.
+            $.ajax({
+                url:"process_signature.php",
+                type:"POST",
+                data:JSON.stringify(signatureData),
+                contentType:"application/json; charset=utf-8",
+                dataType:"text",
+                success: function(data, textStatus, jqXHR){
+				   //console.log(data);
+                   alert('Success! You can see your signature by clicking below link ("View Signed Pdf").');
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    alert("Failed! Please try again.");
+                }
+            });
+            $("#my-panel").signaturePanel("clear");
+        }
+
+        function signatureCancel() {
+            alert("You clicked Cancel.");
+        }
+
+        $(document).ready(function() {
+            $("#my-panel").signaturePanel({
+                okCallback: signatureOK,
+                cancelCallback: signatureCancel
+            });
+        });
+
+    </script>
+
+</head>
+<body>
+    <div id="my-panel" style="width: 500px; height: 300px; border: 10px solid gray"></div>
+    
+    <a href="tcpdf/examples/pdf.php" target="_blank">View Signed Pdf</a>
+</body>
+</html>
