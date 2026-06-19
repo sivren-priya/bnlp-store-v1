@@ -259,6 +259,9 @@ table.report tr td a.simple {
 
 }
 
+table.report tr td a.simple.currency-link { display: block; text-align: right; }
+table.report tr td a.simple.currency-link .currency { float: none; }
+
 table.report tr.green .simple { color:#fff; }
 table.report tr.selected_row, table.report tr.selected_row a.simple { background:#5C9508; color:#fff; }
 table.report tr.hovered_row, table.report tr.hovered_row a.simple { background:#D7E0ED;}

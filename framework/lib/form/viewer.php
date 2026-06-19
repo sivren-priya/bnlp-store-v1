@@ -441,7 +441,7 @@ class viewer
 						
 						//Format currency according to viewing format
 						$decimal_places = intval($vf_props[$k]['decimal_places']);
-						$row[$k] = money_format("%!.{$decimal_places}i" , $row[$k]);
+						$row[$k] = ltrim(money_format("%!.{$decimal_places}n" , $row[$k]));
 						
 						//Monospace formatting of numbers
 						$row[$k] = "<span style=\"float:right; font-family:monospace;\">{$row[$k]}</span>";
@@ -450,8 +450,11 @@ class viewer
 					
 					case 'currency' :
 					{
-						$currency_symbol = localeconv();
-						$currency_symbol = $currency_symbol['currency_symbol'];
+						$locale_data = localeconv();
+						$currency_symbol = trim($locale_data['currency_symbol']);
+						if ($currency_symbol === '' || $currency_symbol === '?') {
+							$currency_symbol = 'S$';
+						}
 						$this->currency_symbol = $currency_symbol;
 						
 						$currency_class="";
@@ -467,8 +470,8 @@ class viewer
 							$currency_class = "negative";
 						}
 						
-						//Format currency according to viewing format
-						$row[$k] = money_format("%!.{$decimal_places}i" , $row[$k]);
+						//Format currency according to viewing format (%n avoids %i left-padding)
+						$row[$k] = ltrim(money_format("%!.{$decimal_places}n" , $row[$k]));
 						
 						//Monospace formatting of numbers
 						$row[$k] = "<span class=\"currency $currency_class\">$currency_symbol{$row[$k]}</span>";
@@ -617,7 +620,8 @@ class viewer
 				{
 					$link = $vf_links[$k];
 					$link = preg_replace('@\{([^\{\}]*)\}@sie' , "\$orig_row['\${1}']" , $link);
-					$row[$k] = "<a href=\"" . site_url($link) . "\" class=\"simple\">{$row[$k]}</a>";
+					$link_class = ($vf_types[$k] == 'currency' || $vf_types[$k] == 'numeric') ? 'simple currency-link' : 'simple';
+					$row[$k] = "<a href=\"" . site_url($link) . "\" class=\"$link_class\">{$row[$k]}</a>";
 				}
 			}
 			

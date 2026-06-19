@@ -1337,7 +1337,7 @@ class display
 			$output .= "<td data-field_name=\"context_menu\"></td>";
 		}
 		
-		if(is_array($this->view_fields_a) and count($this->view_fields_a) > 0)
+		if(count($this->view_fields_a) and $this->get_config('print_info_box') !== false)
 		{
 			$output .= "<td data-field_name=\"info_box\"></td>";
 		}
@@ -1372,10 +1372,13 @@ class display
 				if($type == 'currency')
 				{
 					$ld = localeconv();
-					$currency_symbol = $ld['currency_symbol'];
+					$currency_symbol = trim($ld['currency_symbol']);
+					if ($currency_symbol === '' || $currency_symbol === '?') {
+						$currency_symbol = 'S$';
+					}
 				}
 				
-				$output .=  "<span class=\"currency $currency_class\">$currency_symbol".money_format("%!.{$decimal_places}i" , $rset_sum )."</span>";
+				$output .=  "<span class=\"currency $currency_class\">$currency_symbol".ltrim(money_format("%!.{$decimal_places}n" , $rset_sum ))."</span>";
 			}
 			
 			$output .= "</td>\n";
@@ -1407,7 +1410,7 @@ class display
 				$output .= "<td></td>";
 			}
 			
-			if(is_array($this->view_fields_a))
+			if(count($this->view_fields_a) and $this->get_config('print_info_box') !== false)
 			{
 				$output .= "<td></td>";
 			}
@@ -1441,7 +1444,7 @@ class display
 					}
 					
 					$decimal_places = (int)$this->all_view_fields[$field]['decimal_places'];
-					$output .=  "<span class=\"currency $currency_class\">".money_format("%!.{$decimal_places}i" , $grand_total )."</span>";
+					$output .=  "<span class=\"currency $currency_class\">".ltrim(money_format("%!.{$decimal_places}n" , $grand_total ))."</span>";
 					
 					//$output .=  "<span class=\"currency $currency_class\">".money_format('%!i', $grand_total)."</span>";
 				}

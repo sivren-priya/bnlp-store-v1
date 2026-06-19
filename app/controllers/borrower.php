@@ -95,8 +95,13 @@ class borrower extends form
 
 		}
 
-		$mlcb_nationality_hash = (array) $this->db->get_hash("SELECT id, name FROM countries WHERE name = 'Singapore Citizen'");
-		$mlcb_nationality_hash += (array) $this->db->get_hash("SELECT id, name FROM countries WHERE name not in ('Singapore Permanent Resident', 'Singapore Citizen', 'Unknown', 'Non-S\'pore Citizen') AND name != '' ORDER BY name");
+		$mlcb_nationality_hash = $this->db->get_hash("SELECT id, name FROM countries WHERE name = 'Singapore Citizen'");
+		$mlcb_nationality_hash = is_array($mlcb_nationality_hash) ? $mlcb_nationality_hash : array();
+		$more_nationalities = $this->db->get_hash("SELECT id, name FROM countries WHERE name NOT IN ('Singapore Permanent Resident', 'Singapore Citizen', 'Unknown', 'Non-S\\'pore Citizen') AND TRIM(name) != '' ORDER BY name");
+		if (is_array($more_nationalities)) {
+			$mlcb_nationality_hash += $more_nationalities;
+		}
+		$mlcb_nationality_hash = array_filter($mlcb_nationality_hash, 'strlen');
 
 		$mlcb_country_hash = $this->db->get_hash("(SELECT id, country FROM countries WHERE name = 'Singapore Citizen') UNION ALL (SELECT id, country FROM countries WHERE name not in ('Singapore Permanent Resident', 'Singapore Citizen') AND country != '' ORDER BY country)");
 		$input_fields = array(

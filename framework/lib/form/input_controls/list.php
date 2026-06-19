@@ -89,6 +89,7 @@ class list_control extends basic_control
 					//Now database values
 					foreach($data_set as $k => $v)
 					{
+						if (trim($v) === '') continue;
 						$selected = ($k == $value) ? 'selected="selected"' : '';
 						$output .= "<option value=\"{$k}\" $selected>$v</option>";
 					}
